@@ -75,7 +75,7 @@ uint8_t ConfigHelper::readData()
   char cfgFileName[] = "/config.json";
   if (SPIFFS.exists(cfgFileName))
   {
-    DynamicJsonDocument doc(30000);
+    JsonDocument doc;
     file = SPIFFS.open(cfgFileName, FILE_READ);
     DeserializationError error = deserializeJson(doc, file);
     if (!error)

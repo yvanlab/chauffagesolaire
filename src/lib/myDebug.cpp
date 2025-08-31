@@ -6,9 +6,9 @@ using namespace MyDebug;
 namespace MyDebug
 {
     uint8_t m_debugOutput = DEBUG_SERIAL;
-#ifdef MCPOC_TELNET
+//#ifdef MCPOC_TELNET
     RemoteDebug m_debugTelnet;
-#endif
+//#endif
     uint32_t previousTime;
     uint_fast32_t m_timeStampStatus;
 
@@ -23,13 +23,13 @@ namespace MyDebug
             m_debugOutput = output;
         }
 
-#ifdef MCPOC_TELNET
+//#ifdef MCPOC_TELNET
         m_debugOutput |= DEBUG_TELNET;
         if (moduleName != NULL)
         {
             m_debugTelnet.begin(moduleName);
         }
-#endif
+//#endif
         previousTime = 0;
         // Serial.printf("m_debugOutput  INIT [%d]\n", m_debugOutput);
         //DEBUGLOGF("DEBUG LOGF m_debugOutput  INIT [%d]\n", m_debugOutput);
@@ -62,13 +62,13 @@ namespace MyDebug
             Serial.print(buildLogStr(file, line, function));
             Serial.print(format);
         }
-#ifdef MCPOC_TELNET
+//#ifdef MCPOC_TELNET
         if (m_debugOutput & DEBUG_TELNET)
         {
             m_debugTelnet.print(buildLogStr(file, line, function));
             m_debugTelnet.print(format);
         }
-#endif
+//#endif
         previousTime = millis();
     };
 
@@ -82,27 +82,13 @@ namespace MyDebug
         va_end(args);
         printGeneric(file, line, function, acTmp);
 
-        /* if (m_debugOutput & DEBUG_SERIAL)
-         {
-           Serial.print(buildLogStr(file, line, function));
-           Serial.print(acTmp);
-         }
-     #ifdef MCPOC_TELNET
-         if (m_debugOutput & DEBUG_TELNET)
-         {
-           m_debugTelnet.print(buildLogStr(file, line, function));
-           m_debugTelnet.print(acTmp);
-         }
-     #endif
-
-         previousTime = millis();*/
     };
 
     void handle()
     {
-#ifdef MCPOC_TELNET
+//#ifdef MCPOC_TELNET
         m_debugTelnet.handle();
-#endif
+//#endif
     }
 
     String getClassName() { return __PRETTY_FUNCTION__; }

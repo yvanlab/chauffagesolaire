@@ -170,21 +170,13 @@ void IRAM_ATTR UiHelper::setSetup()
         callback(FUNCTION_IN);
         String str;
         // DEBUGLOGF("[1,%s]\n",str.c_str());
+        
+        
+
         if ((str = _server->arg("ssid")) != NULL)
         {
             m_configuration->m_ssid = str;
         }
-
-        if ((str = _server->arg("routerIP")) != NULL)
-        {
-            m_configuration->m_routerIP.fromString(str);
-        }
-        if ((str = _server->arg("IP")) != NULL)
-        {
-            m_configuration->m_IP.fromString(str);
-        }
-
-        m_configuration->m_dynamicIP = _server->arg("dynamicIP") != NULL;
 
         if ((str = _server->arg("pass")) != NULL)
         {
@@ -192,6 +184,33 @@ void IRAM_ATTR UiHelper::setSetup()
             {
                 m_configuration->m_password = str;
             }
+        }
+
+        m_configuration->m_dynamicIP = _server->arg("dynamicIP") != NULL;
+
+        if ((str = _server->arg("routerIP")) != NULL)
+        {
+            m_configuration->m_routerIP.fromString(str);
+        }
+
+        if ((str = _server->arg("IP")) != NULL)
+        {
+            m_configuration->m_IP.fromString(str);
+        }
+
+        if ((str = _server->arg("moduleName")) != NULL)
+        {
+            m_configuration->m_moduleName = str;
+        }
+
+        if ((str = _server->arg("mdns")) != NULL)
+        {
+            m_configuration->m_mdns = str;
+        }
+
+        if ((str = _server->arg("mdnsAP")) != NULL)
+        {
+            m_configuration->m_mdnsAP = str;
         }
 
         if ((str = _server->arg("privateKey")) != NULL)

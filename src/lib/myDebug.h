@@ -13,9 +13,9 @@
 
 #endif
 
-#ifdef MCPOC_TELNET
+//#ifdef MCPOC_TELNET
 #include "Remotedebug.h"
-#endif
+//#endif
 
 
 
